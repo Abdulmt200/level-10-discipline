@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Level 10 Discipline</title><meta name="theme-color" content="#0B1F3A">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F5FAFE;--card:#fff;--ink:#0B1F3A;--mut:#5B6F86;--sky:#38BDF8;--sk2:#0284C7;--line:#DCEAF5}
+@media(prefers-color-scheme:dark){:root{--bg:#060E1B;--card:#0E1B30;--ink:#EAF4FF;--mut:#8FA6C0;--sk2:#38BDF8;--line:#1B2E4A}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:90px}
+h1{font-size:1.7rem;margin:.2em 0;line-height:1.15}h2{font-size:1.1rem;margin:.2em 0 .5em}p{margin:.3em 0}small,.m{color:var(--mut)}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 4px;max-width:720px;margin:auto;font-weight:800}
+main{max-width:720px;margin:auto;padding:8px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0}
+.b{background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:13px 18px;font-weight:600;width:100%;cursor:pointer;margin:6px 0}
+.b2{background:var(--sky);color:#06203a}.o{background:none;border:1px solid var(--line);color:var(--ink)}
+.sm{width:auto;padding:8px 14px;margin:0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;background:none;border:0;padding:6px;font-size:.72rem;color:var(--mut);cursor:pointer}nav b{display:block;font-size:1.25rem}nav .on{color:var(--sk2);font-weight:600}
+@media(min-width:860px){nav{top:0;right:auto;width:96px;flex-direction:column;border:0;border-right:1px solid var(--line);padding-top:24px}body{padding:0 0 0 96px}.toast{bottom:30px}}
+.lv{display:flex;gap:12px;width:100%;text-align:left;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin:8px 0;cursor:pointer}
+.lv small{display:block}.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;flex:none}
+.lv.on{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--card))}.lv.on .ck{background:var(--sky);border-color:var(--sky);color:#06203a}
+.ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--sky) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:1.6rem}
+.hero{display:flex;gap:16px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cd{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 2px;text-align:center;cursor:pointer}.cd small{display:block;font-size:.65rem}
+.g3{background:#22C55E;color:#04210f}.g2{background:var(--sky);color:#06203a}.g1{background:#FCD34D;color:#3a2a00}.cd.t{outline:2px solid var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:22px}.bars div{flex:1;background:var(--sky);border-radius:8px 8px 0 0;position:relative;min-height:3px}.bars span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.75rem}
+.bd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bd div{text-align:center;padding:10px 4px;border-radius:14px;border:1px solid var(--line);font-size:.75rem}.bd .x{opacity:.35;filter:grayscale(1)}.bd i{font-size:1.6rem;display:block;font-style:normal}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:90vw;text-align:center}.toast.s{opacity:1;transform:translate(-50%,0)}
+.cf{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;z-index:8;animation:fall 2.6s ease-in forwards}@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
+.seg{display:flex;gap:6px}.seg button{flex:1}.bad{color:#EF4444}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+</style></head><body>
+<header id="hd"></header><main id="m"></main><nav id="nv" hidden></nav><div id="ts" class="toast"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,collection,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const ADMIN="abdullahimt7711@gmail.com",LINK="https://abdulmt200.github.io/level-10-discipline/";
+const app=initializeApp({apiKey:"AIzaSyB_Y4tNWyqio7JjDnOdw1yro76AxEsrMh4",authDomain:"level-10-discipline.firebaseapp.com",projectId:"level-10-discipline",storageBucket:"level-10-discipline.firebasestorage.app",messagingSenderId:"829882168986",appId:"1:829882168986:web:ad65af6237b98828cfd123"});
+const au=getAuth(app),db=getFirestore(app);
+const L=[["Phone","No social media for the first hour"],["Routine","Go to bed at the same time"],["Snooze","No snooze button"],["Focus","1 hour on your most important task"],["Silence","Sit in silence for 20 minutes"],["Control","Screen time under 45 minutes"],["Resistance","Do the task you avoid most"],["Accountability","Report to your accountability partner"],["Commitment","4 focused hours"],["Self-Mastery","Keep your 3 promises"]];
+const BD=[["First Step","🌱","Check your first level"],["Early Bird","🌅","No snooze, 3 days"],["Silent Mind","🧘","Silence, 3 days"],["3-Day Streak","🔥","3 days of 5+ levels"],["Perfect 10","💎","All 10 in one day"],["Week Warrior","🏆","7 days of 5+ levels"]];
+const $=s=>document.querySelector(s),ls=localStorage;
+const key=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const sc=c=>c.filter(Boolean).length,esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let U,P,D={},tab="today",mode="in",pend=null,sel=null;
+const dayNo=()=>Math.max(1,Math.round((new Date(key())-new Date(P.start))/864e5)+1);
+const dAt=i=>{const d=new Date(P.start+"T00:00:00");d.setDate(d.getDate()+i);return d};
+const streak=()=>{let n=0,d=new Date();if(!(D[key(d)]?.s>=5))d.setDate(d.getDate()-1);while(D[key(d)]?.s>=5){n++;d.setDate(d.getDate()-1)}return n};
+const badges=()=>{const v=Object.values(D),n=i=>v.filter(x=>x.c&&x.c[i]).length,r=[];
+if(v.some(x=>x.s>0))r.push("First Step");if(n(2)>=3)r.push("Early Bird");if(n(4)>=3)r.push("Silent Mind");if(streak()>=3)r.push("3-Day Streak");if(v.some(x=>x.s==10))r.push("Perfect 10");if(v.filter(x=>x.s>=5).length>=7)r.push("Week Warrior");return r};
+function toast(t,long){const e=$("#ts");e.textContent=t;e.classList.add("s");clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove("s"),long?3500:2400)}
+function chime(){try{const c=new AudioContext();[660,880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.12;o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.5)})}catch{}}
+function cele(m){toast("🎉 "+m,1);if(ls.snd!="0")chime();for(let i=0;i<70;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:hsl(${190+Math.random()*50} 90% ${50+Math.random()*20}%);animation-delay:${Math.random()*.5}s;--x:${Math.random()*160-80}px`;document.body.append(e);setTimeout(()=>e.remove(),3300)}}
+async function share(){const t="I'm taking the 7-Day Level 10 Discipline challenge: 10 levels, 1 week, one honest check-in a day. This is what I do. Join me:";try{if(navigator.share)await navigator.share({title:"Level 10 Discipline",text:t,url:LINK});else{await navigator.clipboard.writeText(t+" "+LINK);toast("Message and link copied")}}catch{}}
+async function save(k){try{await setDoc(doc(db,"users",U.uid,"days",k),D[k]);const v=Object.values(D);await setDoc(doc(db,"users",U.uid),{last:k,total:v.reduce((a,x)=>a+x.s,0),logged:v.filter(x=>x.s>0).length},{merge:true})}catch{toast("Could not save. Check your connection.")}}
+async function tog(i){const k=key(),d=D[k]||{c:Array(10).fill(false),n:""},b=badges();d.c[i]=!d.c[i];d.s=sc(d.c);D[k]=d;render();await save(k);const nw=badges().filter(x=>!b.includes(x));if(nw.length)cele("Badge unlocked: "+nw[0])}
+const ring=s=>`<div class="ring" style="--p:${s*10}"><b>${s}</b></div>`;
+function vToday(){const k=key(),d=D[k]||{c:Array(10).fill(false),n:""},s=sc(d.c);
+return`<div class="card hero">${ring(s)}<div><h1>Day ${dayNo()}</h1><p class="m">${s==10?"Perfect day. Level 10 reached.":s?s+" of 10 levels done today.":"Tap each level as you complete it."}</p><p class="m">Streak: ${streak()} day${streak()==1?"":"s"}</p></div></div>`+
+L.map((l,i)=>`<button class="lv ${d.c[i]?"on":""}" data-i="${i}"><span class="ck">✓</span><span><b>${i+1}. ${l[0]}</b><small>${l[1]}</small></span></button>`).join("")+
+`<div class="card"><h2>Today's note</h2><textarea id="nt" rows="3" placeholder="What went well? What got in the way?">${esc(d.n)}</textarea></div>`}
+function vCal(){const N=Math.min(35,Math.max(7,dayNo())),k0=key();let h=`<h1>Calendar</h1><div class="card"><div class="grid">`;
+for(let i=0;i<N;i++){const k=key(dAt(i)),s=D[k]?.s,c=s>=8?"g3":s>=5?"g2":s>0?"g1":"";h+=`<button class="cd ${c} ${k==k0?"t":""}" data-day="${k}"><small>Day ${i+1}</small><b>${s??"–"}</b></button>`}
+h+=`</div><p class="m" style="margin-top:12px">Green 8+ · Blue 5 to 7 · Yellow 1 to 4 · Empty not logged</p></div>`;
+if(sel){const d=D[sel];h+=`<div class="card"><h2>${sel}</h2>${d?`<p>${d.s}/10: ${L.filter((l,i)=>d.c[i]).map(l=>l[0]).join(", ")||"nothing checked"}</p>${d.n?`<p class="m">${esc(d.n)}</p>`:""}`:"<p class='m'>Nothing logged this day.</p>"}</div>`}return h}
+function vStats(){const ks=Object.keys(D).filter(k=>D[k].s>0).sort(),n=ks.length,N=dayNo(),a=n?(ks.reduce((t,k)=>t+D[k].s,0)/n).toFixed(1):0;
+const pc=L.map((l,i)=>[l[0],n?Math.round(ks.filter(k=>D[k].c[i]).length/n*100):0]).sort((x,y)=>y[1]-x[1]);
+let bars="";for(let i=Math.max(0,N-7);i<N;i++){const s=D[key(dAt(i))]?.s||0;bars+=`<div style="height:${s*10}%"><span>${s}</span></div>`}
+const f=n?D[ks[0]].s:0,l=n?D[ks[n-1]].s:0,bd=badges();
+return`<h1>Your progress</h1><div class="card"><div class="row"><div><h2>${a}</h2><small>average score</small></div><div><h2>${n}</h2><small>days logged</small></div><div><h2>${streak()}</h2><small>day streak</small></div></div></div>
+<div class="card"><h2>Daily score</h2><div class="bars">${bars}</div></div>
+<div class="card"><h2>${N>=7?"Week report":"Week report (unlocks on Day 7)"}</h2>${n?`<p>Strongest level: <b>${pc[0][0]}</b> (${pc[0][1]}%). Needs work: <b>${pc[9][0]}</b> (${pc[9][1]}%).</p><p>First logged day ${f}/10, latest ${l}/10: ${l>f?"you improved by "+(l-f):l==f?"you held steady":"a dip of "+(f-l)+", reset and go again"}.</p>`:"<p class='m'>Log your first day to see your analysis.</p>"}</div>
+<div class="card"><h2>Badges ${bd.length}/${BD.length}</h2><div class="bd">${BD.map(b=>`<div class="${bd.includes(b[0])?"":"x"}"><i>${b[1]}</i><b>${b[0]}</b><br>${b[2]}</div>`).join("")}</div></div>`}
+function vMe(){const r=ls.rem=="1";return`<h1>${esc(P.name)}</h1><p class="m">${esc(U.email)}</p>
+<div class="card"><h2>Your commitments</h2><input data-f="p1" placeholder="Promise 1" value="${esc(P.p1)}"><input data-f="p2" placeholder="Promise 2" value="${esc(P.p2)}"><input data-f="p3" placeholder="Promise 3" value="${esc(P.p3)}"><input data-f="buddy" placeholder="Accountability partner" value="${esc(P.buddy)}"><input data-f="avoid" placeholder="The task you avoid most" value="${esc(P.avoid)}"></div>
+<div class="card"><h2>Reminder</h2><p class="m">A nudge if you haven't checked in. It works while the app is open or installed to your Home Screen.</p><div class="row"><input id="rt" type="time" value="${ls.rt||"20:00"}" style="width:auto"><button class="b sm ${r?"b2":""}" data-a="rem">${r?"Reminder on":"Turn on"}</button></div><div class="row"><span>Celebration sound</span><button class="b sm o" data-a="snd">${ls.snd=="0"?"Off":"On"}</button></div></div>
+<button class="b b2" data-a="share">Share with a friend</button><button class="b o" data-a="out">Sign out</button>`}
+async function vAdmin(){$("#m").innerHTML="<p class='m'>Loading members…</p>";try{const s=await getDocs(collection(db,"users")),us=s.docs.map(d=>d.data()).sort((a,b)=>(b.last||"").localeCompare(a.last||"")),t=key();
+$("#m").innerHTML=`<h1>Admin</h1><p class="m">${us.length} member${us.length==1?"":"s"}</p>`+us.map(u=>{const g=u.last?Math.round((new Date(t)-new Date(u.last))/864e5):null;return`<div class="card"><div class="row"><b>${esc(u.name)}, ${esc(u.age)}</b><small class="${g==null||g>=2?"bad":""}">${g==null?"Never logged":g==0?"Active today":"Inactive "+g+"d"}</small></div><small>${esc(u.email)}</small><p>${u.logged||0} days · ${u.total||0} points</p></div>`}).join("")}catch{$("#m").innerHTML="<p class='bad'>Could not load members. Sign in with Google using the admin email.</p>"}}
+function vAuth(){const r=mode=="reg";return`<div style="padding-top:8vh"><h1 style="font-size:2.4rem">Level 10<br>Discipline</h1><p class="m">Ten daily levels. One week. See who you become.</p>
+<div class="card"><div class="seg"><button class="b ${r?"o":""}" data-m="in">Sign in</button><button class="b ${r?"":"o"}" data-m="reg">Register</button></div>
+<form id="f">${r?`<input id="nm" placeholder="Full name" required maxlength="60"><input id="ag" type="number" placeholder="Age" min="5" max="120" required>`:""}<input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password (6+ characters)" minlength="6" required><button class="b b2">${r?"Create account":"Sign in"}</button></form>
+<button class="b o" data-a="g">Continue with Google</button></div><p class="m">We only ask for your name and age. Nothing confidential.</p></div>`}
+function vProfile(){return`<div style="padding-top:8vh"><h1>Almost there</h1><p class="m">Tell us your name and age to start Day 1.</p><div class="card"><form id="pf"><input id="nm" placeholder="Full name" required maxlength="60" value="${esc(U.displayName)}"><input id="ag" type="number" placeholder="Age" min="5" max="120" required><button class="b b2">Start my week</button></form></div></div>`}
+function render(){const m=$("#m"),nv=$("#nv");
+if(!U){nv.hidden=true;$("#hd").innerHTML="";m.innerHTML=vAuth();return}
+if(!P){nv.hidden=true;m.innerHTML=vProfile();return}
+const adm=U.email==ADMIN&&U.emailVerified,T=[["today","✅","Today"],["cal","📅","Calendar"],["stats","📈","Progress"],["me","👤","Me"]];if(adm)T.push(["admin","🛡️","Admin"]);
+nv.hidden=false;nv.innerHTML=T.map(t=>`<button class="${tab==t[0]?"on":""}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("");
+$("#hd").innerHTML=`<span>Level 10</span><button class="b sm o" data-a="share">Share</button>`;
+if(tab=="admin"&&adm){vAdmin();return}
+m.innerHTML={today:vToday,cal:vCal,stats:vStats,me:vMe}[tab]()}
+async function mkProfile(name,age){P={name:name.trim(),age:+age,email:U.email,start:key(),created:key()};try{await setDoc(doc(db,"users",U.uid),P);D={};render()}catch{P=null;toast("Could not create your profile. Try again.")}}
+onAuthStateChanged(au,async u=>{U=u;P=null;D={};if(u){try{const s=await getDoc(doc(db,"users",u.uid));if(s.exists()){P=s.data();(await getDocs(collection(db,"users",u.uid,"days"))).forEach(d=>D[d.id]=d.data())}else if(pend){await mkProfile(pend.n,pend.a);pend=null;return}}catch{toast("Could not load your data.")}}render()});
+document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+if(d.i!=null)tog(+d.i);else if(d.t){tab=d.t;render()}else if(d.m){mode=d.m;render()}else if(d.day){sel=d.day;render()}
+else if(d.a=="share")share();else if(d.a=="out")signOut(au);
+else if(d.a=="g")signInWithPopup(au,new GoogleAuthProvider()).catch(x=>toast("Google sign-in failed: "+x.code.replace("auth/","").replace(/-/g," "),1));
+else if(d.a=="snd"){ls.snd=ls.snd=="0"?"1":"0";render()}
+else if(d.a=="rem"){if(ls.rem=="1"){ls.rem="0"}else{const p=await Notification.requestPermission().catch(()=>"denied");ls.rem="1";toast(p=="granted"?"Reminder on":"Notifications blocked. You'll see in-app reminders.")}ls.rt=$("#rt").value||"20:00";render()}});
+document.addEventListener("change",async e=>{const t=e.target;if(t.id=="nt"){const k=key(),d=D[k]||{c:Array(10).fill(false),s:0};d.n=t.value;D[k]=d;save(k)}else if(t.id=="rt")ls.rt=t.value;else if(t.dataset.f){P[t.dataset.f]=t.value;try{await setDoc(doc(db,"users",U.uid),{[t.dataset.f]:t.value},{merge:true});toast("Saved")}catch{toast("Could not save")}}});
+document.addEventListener("submit",async e=>{e.preventDefault();const g=i=>$("#"+i)?.value;
+if(e.target.id=="pf"){await mkProfile(g("nm"),g("ag"));return}
+try{if(mode=="reg"){pend={n:g("nm"),a:g("ag")};await createUserWithEmailAndPassword(au,g("em"),g("pw"))}else await signInWithEmailAndPassword(au,g("em"),g("pw"))}catch(x){pend=null;toast(x.code.replace("auth/","").replace(/-/g," "),1)}});
+setInterval(()=>{if(!U||!P||ls.rem!="1")return;const n=new Date(),[h,m]=(ls.rt||"20:00").split(":");if(n.getHours()*60+n.getMinutes()>=h*60+ +m&&!(D[key()]?.s>0)&&ls.rl!=key()){ls.rl=key();const t="You haven't checked in today. Two minutes is enough.";toast(t,1);if(Notification.permission=="granted")new Notification("Level 10 Discipline",{body:t})}},30000);
+render();
+</script></body></html>
